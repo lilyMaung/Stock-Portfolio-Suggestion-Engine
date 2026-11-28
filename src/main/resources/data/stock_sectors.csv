@@ -1,0 +1,16 @@
+Ticker,Company,Sector
+AAPL,Apple,Technology
+MSFT,Microsoft,Technology
+NVDA,NVIDIA,Technology
+AMD,Advanced Micro Devices,Technology
+GOOGL,Alphabet,Communication Services
+META,Meta Platforms,Communication Services
+AMZN,Amazon,Consumer Cyclical
+TSLA,Tesla,Consumer Cyclical
+JPM,JPMorgan Chase,Financial Services
+BAC,Bank of America,Financial Services
+JNJ,Johnson & Johnson,Healthcare
+PFE,Pfizer,Healthcare
+KO,Coca-Cola,Consumer Defensive
+PG,Procter & Gamble,Consumer Defensive
+XOM,ExxonMobil,Energy
