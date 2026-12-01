@@ -12,7 +12,7 @@ CMPE 165 final project (150 marks).
 |---|---|
 | Final report | [Final-CMPE 165 Report](Final-CMPE%20165%20Report.pdf) |
 | Presentation slides | [Stock Portfolio Final Presentation](Stock%20Portfolio%20Final%20Presentation.pptx) |
-| 1-minute Loom demo | [Watch the demo](https://www.loom.com/share/PASTE-YOUR-LOOM-ID-HERE) |
+| 1-minute Loom demo | [Watch the demo](https://www.loom.com/share/f30f1423be70417bb9777bc16e7f8c00) |
 | AI-use disclosure | [AI_USE_DISCLOSURE.md](AI_USE_DISCLOSURE.md) |
 
 ## Team
