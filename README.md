@@ -175,4 +175,4 @@ mvn test
 
 ## AI-assisted development
 
-AI tools were used to help with coding, debugging, testing, and documentation. The application does not call any AI service while running, and it does not use AI to select stocks or generate recommendations. See [docs/AI_USE_DISCLOSURE.md](docs/AI_USE_DISCLOSURE.md) for details.
+AI tools were used to help with coding, debugging, testing, and documentation. The application does not call any AI service while running, and it does not use AI to select stocks or generate recommendations. See  **AI-use disclosure:** [AI_USE_DISCLOSURE.md](https://github.com/lilyMaung/Stock-Portfolio-Suggestion-Engine/blob/main/AI_USE_DISCLOSURE.md) for details.
