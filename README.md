@@ -10,17 +10,17 @@ CMPE 165 final project (150 marks).
 
 | Deliverable | Link |
 |---|---|
-| Final report | [docs/Final_Report.pdf](docs/Final_Report.pdf) *(TODO: confirm file name)* |
-| Presentation slides |  **Presentation slides:** [Stock Portfolio Final Presentation](https://github.com/lilyMaung/Stock-Portfolio-Suggestion-Engine/blob/main/Stock%20Portfolio%20Final%20Presentation.pptx) |
-| 1-minute Loom demo | **TODO: paste Loom URL here** |
-| AI-use disclosure |  **AI-use disclosure:** [AI_USE_DISCLOSURE.md](https://github.com/lilyMaung/Stock-Portfolio-Suggestion-Engine/blob/main/AI_USE_DISCLOSURE.md)
+| Final report | [Final-CMPE_165_Report.pdf](Final-CMPE_165_Report.pdf) |
+| Presentation slides | [Stock Portfolio Final Presentation](Stock%20Portfolio%20Final%20Presentation.pptx) |
+| 1-minute Loom demo | [Watch the demo](https://www.loom.com/share/PASTE-YOUR-LOOM-ID-HERE) |
+| AI-use disclosure | [AI_USE_DISCLOSURE.md](AI_USE_DISCLOSURE.md) |
 
 ## Team
 
 | Name | Main responsibility |
 |---|---|
 | Khyber Quraishi | Code |
-| Mareli Valverde | Presentation + Report|
+| Mareli Valverde | Presentation + Report |
 | Lily Maung | Presentation + Report |
 
 ## What it does
@@ -64,8 +64,8 @@ Each profile ranks all stocks, then picks the top stock from each new sector unt
 ## Data source
 
 - **Prices:** Yahoo Finance chart endpoint (`query1.finance.yahoo.com/v8/finance/chart`), daily **adjusted closing prices**, downloaded by `DataDownloader.java`.
-- **Period:** 2025-11-01 up to (not including) 2026-11-01.
-- **Sectors and company names:** TODO: state exactly how these were obtained. They are currently written into `DataDownloader.java`, using Yahoo Finance sector names.
+- **Period:** 2025-11-01 up to (not including) 2026-11-01. The first and last trading days in the data are November 3, 2025 and October 30, 2026.
+- **Sectors and company names:** entered by the team in the `STOCKS` table inside `DataDownloader.java`, using Yahoo Finance's sector names, and written to `stock_sectors.csv`.
 - **Saved files** (so results are repeatable): `src/main/resources/data/stock_prices.csv` and `src/main/resources/data/stock_sectors.csv`.
 
 **Stocks used (15)**
@@ -86,7 +86,7 @@ Each profile ranks all stocks, then picks the top stock from each new sector unt
 2. Prices that are not finite or not greater than zero are skipped.
 3. Only dates inside the stated period are kept.
 4. A download is rejected if a stock has fewer than 200 price records.
-5. When loading, malformed rows, invalid prices, and stocks with too little history stop the load with an error.
+5. When loading, malformed rows and invalid prices stop the load with an error, and so does a stock with fewer than 3 prices.
 6. Duplicate dates for one ticker keep the last value, and prices are ordered by date.
 
 ## Project structure
@@ -94,32 +94,34 @@ Each profile ranks all stocks, then picks the top stock from each new sector unt
 ```
 .
 ├── pom.xml
-├── src
-│   ├── main
-│   │   ├── java/com/portfolio
-│   │   │   ├── Main.java              JavaFX entry point
-│   │   │   ├── Dashboard.java         user interface
-│   │   │   ├── DataDownloader.java    one-time data download (run separately)
-│   │   │   ├── DataLoader.java        reads the saved CSV files
-│   │   │   ├── Stock.java             stock data, return, volatility
-│   │   │   ├── Portfolio.java         allocations, comparison, scenario
-│   │   │   ├── PortfolioEngine.java   selects stocks and builds the portfolio
-│   │   │   ├── RiskProfile.java       Conservative / Balanced / Growth
-│   │   │   ├── RiskStrategy.java      Strategy pattern, one class per profile
-│   │   │   └── InputValidator.java    checks the investment amount
-│   │   └── resources
-│   │       ├── data/                  stock_prices.csv, stock_sectors.csv
-│   │       └── style.css
-│   └── test/java/com/portfolio        JUnit tests
-├── docs                               report, slides, AI-use disclosure, screenshots
-└── tests                              saved test results and calculation verification
+├── README.md
+├── AI_USE_DISCLOSURE.md
+├── Final-CMPE_165_Report.pdf
+├── Stock Portfolio Final Presentation.pptx
+└── src
+    ├── main
+    │   ├── java/com/portfolio
+    │   │   ├── Main.java              JavaFX entry point
+    │   │   ├── Dashboard.java         user interface
+    │   │   ├── DataDownloader.java    one-time data download (run separately)
+    │   │   ├── DataLoader.java        reads the saved CSV files
+    │   │   ├── Stock.java             stock data, return, volatility
+    │   │   ├── Portfolio.java         allocations, comparison, scenario
+    │   │   ├── PortfolioEngine.java   selects stocks and builds the portfolio
+    │   │   ├── RiskProfile.java       Conservative / Balanced / Growth
+    │   │   ├── RiskStrategy.java      Strategy pattern, one class per profile
+    │   │   └── InputValidator.java    checks the investment amount
+    │   └── resources
+    │       ├── data/                  stock_prices.csv, stock_sectors.csv
+    │       └── style.css
+    └── test/java/com/portfolio        JUnit tests
 ```
 
 ## Setup and run
 
 **Requirements**
 
-- JDK 21 or newer (the code uses `List.getFirst()` and `List.getLast()`)
+- JDK 26 (the `pom.xml` sets `maven.compiler.release` to 26)
 - Maven 3.8 or newer
 - An internet connection only for the first Maven dependency download (and for `DataDownloader` if you refresh the data)
 
@@ -130,28 +132,24 @@ git clone https://github.com/lilyMaung/Stock-Portfolio-Suggestion-Engine.git
 cd Stock-Portfolio-Suggestion-Engine
 
 mvn clean compile
-mvn javafx:run          # TODO: confirm this matches the plugin set up in pom.xml
+mvn javafx:run
 ```
 
 The saved CSV files are already in the repo, so the app runs without downloading anything.
 
 **Refresh the data (optional)**
 
-`DataDownloader` writes new CSV files into `src/main/resources/data`. Run its `main` method from your IDE, or:
-
-```bash
-mvn compile exec:java -Dexec.mainClass=com.portfolio.DataDownloader   # TODO: confirm exec plugin is configured
-```
+`DataDownloader` writes new CSV files into `src/main/resources/data`. Run its `main` method from your IDE (for example IntelliJ IDEA). This needs an internet connection.
 
 ## Dependencies
 
-| Dependency | Used for |
-|---|---|
-| JavaFX (controls, graphics) | User interface, tables, charts |
-| Gson | Reading the Yahoo Finance JSON in `DataDownloader` |
-| JUnit 5 (`junit-jupiter`) | Unit tests |
+| Dependency | Version | Used for |
+|---|---|---|
+| JavaFX (`javafx-controls`) | 26 | User interface, tables, charts |
+| Gson | 2.13.1 | Reading the Yahoo Finance JSON in `DataDownloader` |
+| JUnit 5 (`junit-jupiter`) | 5.11.4 | Unit tests |
 
-TODO: copy the exact versions from `pom.xml`.
+Build plugins: `maven-compiler-plugin` 3.14.1, `javafx-maven-plugin` 0.0.8, `maven-surefire-plugin` 3.5.4.
 
 ## Testing
 
@@ -159,11 +157,9 @@ TODO: copy the exact versions from `pom.xml`.
 mvn test
 ```
 
-- Unit tests are in `src/test/java/com/portfolio`.
-- They cover the return and volatility formulas, the weighted portfolio return, 100% allocation, four stocks and three sectors for every profile, the equal-weight comparison, the 10% decline scenario, repeatable results, and invalid input handling.
-- Test results are saved in `tests/` (TODO: copy `target/surefire-reports` here after running `mvn test`).
-- Hand calculations that check the app's numbers are in `tests/calculation_verification` (TODO: add the spreadsheet).
-- Screenshots of each profile and of an invalid-input message are in `docs/screenshots` (TODO: add).
+- 39 JUnit tests are in `src/test/java/com/portfolio`: `DataLoaderTest` (5), `StockTest` (14), and `PortfolioEngineTest` (20). All 39 passed, along with 9 manual checks in the JavaFX app (3 risk profiles and 6 invalid inputs).
+- The tests cover data loading, the return and volatility formulas, the weighted portfolio return, 100% allocation, four unique stocks and three sectors for every profile, the equal-weight comparison, the 10% decline scenario, stock explanations, and invalid input handling.
+- The acceptance criteria, the test results, the calculation verification (hand-recomputed returns and portfolio values), and screenshots of each profile and of invalid input are in the final report, in Section 9 and the Appendix: [Final-CMPE_165_Report.pdf](Final-CMPE_165_Report.pdf).
 
 ## Limitations
 
@@ -175,4 +171,4 @@ mvn test
 
 ## AI-assisted development
 
-AI tools were used to help with coding, debugging, testing, and documentation. The application does not call any AI service while running, and it does not use AI to select stocks or generate recommendations. See  **AI-use disclosure:** [AI_USE_DISCLOSURE.md](https://github.com/lilyMaung/Stock-Portfolio-Suggestion-Engine/blob/main/AI_USE_DISCLOSURE.md) for details.
+AI tools were used to help with coding, debugging, testing, and documentation. The application does not call any AI service while running, and it does not use AI to select stocks or generate recommendations. See [AI_USE_DISCLOSURE.md](AI_USE_DISCLOSURE.md) for details.
