@@ -10,7 +10,7 @@ CMPE 165 final project (150 marks).
 
 | Deliverable | Link |
 |---|---|
-| Final report | [Final-CMPE_165_Report.pdf](Final-CMPE_165_Report.pdf) |
+| Final report | [Final-CMPE 165 Report](Final-CMPE%20165%20Report.pdf) |
 | Presentation slides | [Stock Portfolio Final Presentation](Stock%20Portfolio%20Final%20Presentation.pptx) |
 | 1-minute Loom demo | [Watch the demo](https://www.loom.com/share/PASTE-YOUR-LOOM-ID-HERE) |
 | AI-use disclosure | [AI_USE_DISCLOSURE.md](AI_USE_DISCLOSURE.md) |
@@ -96,7 +96,7 @@ Each profile ranks all stocks, then picks the top stock from each new sector unt
 ├── pom.xml
 ├── README.md
 ├── AI_USE_DISCLOSURE.md
-├── Final-CMPE_165_Report.pdf
+├── Final-CMPE 165 Report.pdf
 ├── Stock Portfolio Final Presentation.pptx
 └── src
     ├── main
@@ -109,12 +109,11 @@ Each profile ranks all stocks, then picks the top stock from each new sector unt
     │   │   ├── Portfolio.java         allocations, comparison, scenario
     │   │   ├── PortfolioEngine.java   selects stocks and builds the portfolio
     │   │   ├── RiskProfile.java       Conservative / Balanced / Growth
-    │   │   ├── RiskStrategy.java      Strategy pattern, one class per profile
-    │   │   └── InputValidator.java    checks the investment amount
+    │   │   └── RiskStrategy.java      Strategy pattern, one class per profile
     │   └── resources
     │       ├── data/                  stock_prices.csv, stock_sectors.csv
     │       └── style.css
-    └── test/java/com/portfolio        JUnit tests
+    └── test/java/com/portfolio        DataLoaderTest, StockTest, PortfolioEngineTest
 ```
 
 ## Setup and run
@@ -159,7 +158,7 @@ mvn test
 
 - 39 JUnit tests are in `src/test/java/com/portfolio`: `DataLoaderTest` (5), `StockTest` (14), and `PortfolioEngineTest` (20). All 39 passed, along with 9 manual checks in the JavaFX app (3 risk profiles and 6 invalid inputs).
 - The tests cover data loading, the return and volatility formulas, the weighted portfolio return, 100% allocation, four unique stocks and three sectors for every profile, the equal-weight comparison, the 10% decline scenario, stock explanations, and invalid input handling.
-- The acceptance criteria, the test results, the calculation verification (hand-recomputed returns and portfolio values), and screenshots of each profile and of invalid input are in the final report, in Section 9 and the Appendix: [Final-CMPE_165_Report.pdf](Final-CMPE_165_Report.pdf).
+- The acceptance criteria, the test results, the calculation verification (hand-recomputed returns and portfolio values), and screenshots of each profile and of invalid input are in the final report, in Section 9 and the Appendix: [Final-CMPE 165 Report](Final-CMPE%20165%20Report.pdf).
 
 ## Limitations
 
