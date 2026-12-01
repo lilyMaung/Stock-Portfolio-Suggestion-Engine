@@ -13,7 +13,7 @@ CMPE 165 final project (150 marks).
 | Final report | [docs/Final_Report.pdf](docs/Final_Report.pdf) *(TODO: confirm file name)* |
 | Presentation slides |  **Presentation slides:** [Stock Portfolio Final Presentation](https://github.com/lilyMaung/Stock-Portfolio-Suggestion-Engine/blob/main/Stock%20Portfolio%20Final%20Presentation.pptx) |
 | 1-minute Loom demo | **TODO: paste Loom URL here** |
-| AI-use disclosure | [docs/AI_USE_DISCLOSURE.md](docs/AI_USE_DISCLOSURE.md) *(TODO: add file)* |
+| AI-use disclosure |  **AI-use disclosure:** [AI_USE_DISCLOSURE.md](https://github.com/lilyMaung/Stock-Portfolio-Suggestion-Engine/blob/main/AI_USE_DISCLOSURE.md)
 
 ## Team
 
