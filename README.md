@@ -11,7 +11,7 @@ CMPE 165 final project (150 marks).
 | Deliverable | Link |
 |---|---|
 | Final report | [docs/Final_Report.pdf](docs/Final_Report.pdf) *(TODO: confirm file name)* |
-| Presentation slides | [docs/Slides.pdf](docs/Final_Portfolio_Presentation.pdf) *(TODO: confirm file name)* |
+| Presentation slides | [docs/Slides.pdf](src/Stock_Portfolio_Final_Presentation.pptx) *(TODO: confirm file name)* |
 | 1-minute Loom demo | **TODO: paste Loom URL here** |
 | AI-use disclosure | [docs/AI_USE_DISCLOSURE.md](docs/AI_USE_DISCLOSURE.md) *(TODO: add file)* |
 
